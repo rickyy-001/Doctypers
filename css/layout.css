@@ -415,8 +415,7 @@
   color: var(--accent);
 }
 
-.team__intro,
-.pricing__intro {
+.team__intro {
   margin-top: calc(var(--space-6) * -1);
   margin-bottom: var(--space-8);
   color: var(--ink-soft);
@@ -559,6 +558,58 @@
   color: var(--ink-soft);
 }
 
+.pricing__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: calc(var(--space-6) * -1);
+  margin-bottom: var(--space-7);
+}
+
+.pricing__intro {
+  font-size: var(--text-lg);
+  color: var(--ink-soft);
+}
+
+.currency {
+  display: none;
+  padding: var(--space-1);
+  background: var(--canvas-raised);
+  border: var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.js .currency {
+  display: inline-flex;
+}
+
+.currency__btn {
+  padding: 0.5rem 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.currency__btn:not(.is-active):hover {
+  color: var(--ink);
+}
+
+.currency__btn.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pricing__fx {
+  max-width: none;
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
 .pricing__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
@@ -601,6 +652,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-sm);
   text-align: right;
+  white-space: nowrap;
   color: var(--accent);
 }
 
