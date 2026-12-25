@@ -13,7 +13,10 @@
   <meta property="og:title" content="DOCTYPERS | Web, App and Data Services">
   <meta property="og:description" content="A small team of developers and a data analyst building websites, apps and data reports for businesses.">
   <meta property="og:type" content="website">
-  <!-- ADD LATER: og:image and og:url (full https:// links, once the site is live) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- ADD LATER: once the site is live, add these two lines with your real address:
+  <meta property="og:url" content="https://YOUR-SITE-ADDRESS/">
+  <meta property="og:image" content="https://YOUR-SITE-ADDRESS/images/og-preview.jpg"> -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +148,13 @@
     <section class="section pricing" id="pricing">
       <div class="container">
         <h2 class="section__title" data-reveal>Pricing</h2>
-        <p class="pricing__intro" data-reveal>Starting prices in US dollars. Every project is quoted once we understand what you need.</p>
+        <div class="pricing__head" data-reveal>
+          <p class="pricing__intro">Starting prices in <span data-currency-name>US dollars</span>. Every project is quoted once we understand what you need.</p>
+          <div class="currency" role="group" aria-label="Choose currency">
+            <button class="currency__btn is-active" type="button" data-currency="usd" aria-pressed="true">International · USD</button>
+            <button class="currency__btn" type="button" data-currency="ghs" aria-pressed="false">Ghana · GH₵</button>
+          </div>
+        </div>
         <ul class="pricing__grid">
           <li class="price-card" data-reveal>
             <h3>Web development</h3>
@@ -153,22 +162,22 @@
               <div>
                 <dt>Landing page
                   <small>One page, mobile-friendly, contact form</small></dt>
-                <dd>$400 – $1,000</dd>
+                <dd data-usd="$400 – $1,000" data-ghs="GH₵1,500 – 3,500">$400 – $1,000</dd>
               </div>
               <div>
                 <dt>Business website
                   <small>3 to 5 pages, mobile-friendly</small></dt>
-                <dd>$900 – $2,500</dd>
+                <dd data-usd="$900 – $2,500" data-ghs="GH₵2,500 – 7,000">$900 – $2,500</dd>
               </div>
               <div>
                 <dt>E-commerce store
                   <small>Product catalogue, cart and checkout</small></dt>
-                <dd>$1,800 – $6,000</dd>
+                <dd data-usd="$1,800 – $6,000" data-ghs="GH₵7,000 – 20,000">$1,800 – $6,000</dd>
               </div>
               <div>
                 <dt>Website maintenance
                   <small>Updates, backups and small changes</small></dt>
-                <dd>$60 – $250 /month</dd>
+                <dd data-usd="$60 – $250 /month" data-ghs="GH₵150 – 600 /month">$60 – $250 /month</dd>
               </div>
             </dl>
           </li>
@@ -178,7 +187,7 @@
               <div>
                 <dt>Android application
                   <small>Price depends on screens and features</small></dt>
-                <dd>From $2,500</dd>
+                <dd data-usd="From $2,500" data-ghs="From GH₵7,500">From $2,500</dd>
               </div>
             </dl>
           </li>
@@ -188,15 +197,15 @@
               <div>
                 <dt>UI/UX design
                   <small>Screens and flows for a website or app</small></dt>
-                <dd>$500 – $2,500</dd>
+                <dd data-usd="$500 – $2,500" data-ghs="GH₵1,500 – 8,000">$500 – $2,500</dd>
               </div>
               <div>
                 <dt>Logo design</dt>
-                <dd>$200 – $600</dd>
+                <dd data-usd="$200 – $600" data-ghs="GH₵500 – 1,800">$200 – $600</dd>
               </div>
               <div>
                 <dt>Flyers and social media graphics</dt>
-                <dd>$25 – $100 each</dd>
+                <dd data-usd="$25 – $100 each" data-ghs="GH₵80 – 300 each">$25 – $100 each</dd>
               </div>
             </dl>
           </li>
@@ -206,25 +215,25 @@
               <div>
                 <dt>Data cleaning
                   <small>Per dataset</small></dt>
-                <dd>$60 – $300</dd>
+                <dd data-usd="$60 – $300" data-ghs="GH₵200 – 1,000">$60 – $300</dd>
               </div>
               <div>
                 <dt>Excel dashboard</dt>
-                <dd>$150 – $600</dd>
+                <dd data-usd="$150 – $600" data-ghs="GH₵500 – 2,000">$150 – $600</dd>
               </div>
               <div>
                 <dt>SQL reporting</dt>
-                <dd>$100 – $400</dd>
+                <dd data-usd="$100 – $400" data-ghs="GH₵350 – 1,500">$100 – $400</dd>
               </div>
               <div>
                 <dt>Business report
                   <small>Analysis with written findings</small></dt>
-                <dd>$150 – $500</dd>
+                <dd data-usd="$150 – $500" data-ghs="GH₵500 – 1,800">$150 – $500</dd>
               </div>
               <div>
                 <dt>Data visualization
                   <small>Charts for reports and presentations</small></dt>
-                <dd>$80 – $300</dd>
+                <dd data-usd="$80 – $300" data-ghs="GH₵250 – 1,000">$80 – $300</dd>
               </div>
             </dl>
           </li>
@@ -233,12 +242,13 @@
             <dl class="price-list">
               <div>
                 <dt>Technology advice and planning</dt>
-                <dd>$35 – $70 /hour</dd>
+                <dd data-usd="$30 – $70 /hour" data-ghs="GH₵100 – 250 /hour">$30 – $70 /hour</dd>
               </div>
             </dl>
           </li>
           <!-- ADD LATER: more price groups. Copy one <li class="price-card"> and edit the heading and rows -->
         </ul>
+        <p class="pricing__fx" data-fx-note data-reveal>Dollar prices apply to clients outside Ghana. Clients in Ghana can switch to our local cedi rates.</p>
         <p class="pricing__note" data-reveal><strong>Note:</strong> Prices vary with project requirements. <a href="#contact">Contact us</a> for a custom quote, and see our <a href="policy.html">payment and project policy</a> for how deposits work.</p>
       </div>
     </section>
@@ -297,29 +307,27 @@
         <ul class="team__list">
           <li class="member" data-reveal>
             <div class="member__glyph" data-seed="1" aria-hidden="true"></div>
-            <h3>Satoshi</h3>
-            <p class="member__role">Developer</p>
+            <h3>SATOSHI</h3>
+            <p class="member__role">Developer (Backend)</p>
             <ul class="member__tags">
-              <li>Websites</li>
-              <li>Android apps</li>
-              <li>UI/UX design</li>
-              <li>Graphic design</li>
+              <li>APIs</li>
+              <li>Server logic</li>
+              <li>Authentication</li>
             </ul>
           </li>
           <li class="member" data-reveal>
             <div class="member__glyph" data-seed="899" aria-hidden="true"></div>
-            <h3>Rico</h3>
-            <p class="member__role">Developer</p>
+            <h3>RICO</h3>
+            <p class="member__role">Developer (Backend)</p>
             <ul class="member__tags">
-              <li>Websites</li>
-              <li>Android apps</li>
-              <li>UI/UX design</li>
-              <li>Graphic design</li>
+              <li>Cloud hosting</li>
+              <li>Performance optimisation</li>
+              <li>Testing</li>
             </ul>
           </li>
           <li class="member" data-reveal>
             <div class="member__glyph" data-seed="3" aria-hidden="true"></div>
-            <h3>Zochi</h3>
+            <h3>ZOCHI</h3>
             <p class="member__role">Data analyst</p>
             <ul class="member__tags">
               <li>Data cleaning</li>
@@ -329,14 +337,23 @@
             </ul>
           </li>
           <li class="member" data-reveal>
-            <div class="member__glyph" data-seed="10" aria-hidden="true"></div>
-            <h3>Djan</h3>
-            <p class="member__role">Developer</p>
+            <div class="member__glyph" data-seed="4" aria-hidden="true"></div>
+            <h3>DJAN</h3>
+            <p class="member__role">Developer (Frontend)</p>
             <ul class="member__tags">
-              <li>Websites</li>
-              <li>Android apps</li>
-              <li>UI/UX design</li>
+              <li>UI Development</li>
+              <li>Responsive design</li>
               <li>Graphic design</li>
+            </ul>
+          </li>
+          <li class="member" data-reveal>
+            <div class="member__glyph" data-seed="5" aria-hidden="true"></div>
+            <h3>BIZZY</h3>
+            <p class="member__role">Developer (Frontend)</p>
+            <ul class="member__tags">
+              <li>Animations</li>
+              <li>Accessibility</li>
+              <li>UI/UX design</li>
             </ul>
           </li>
           <!-- ADD LATER: more members. Copy one <li class="member">, use a new data-seed number and edit the tags -->
@@ -361,6 +378,7 @@
           <div class="field">
             <label for="project-type">What do you need?</label>
             <select id="project-type" name="project-type" required>
+              <option value="">Choose one</option>
               <option>A website</option>
               <option>A web or mobile app</option>
               <option>UI/UX or graphic design</option>
@@ -396,6 +414,7 @@
   <script src="js/main.js"></script>
   <script src="js/hero.js"></script>
   <script src="js/scroll-animations.js"></script>
+  <script src="js/pricing.js"></script>
   <script src="js/contact.js"></script>
 </body>
 </html>
